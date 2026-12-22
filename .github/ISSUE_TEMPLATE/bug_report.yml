@@ -1,0 +1,34 @@
+name: Something's broken
+description: Slipstream isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - The plugin on iOS
+        - The plugin on Android
+        - The command line or CI
+        - Rollouts and rollbacks
+        - The dashboard
+        - Running the server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say which Capacitor version, phone and system version, and paste what the plugin logged. Never paste your private key or deploy token. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Capacitor 7, iPhone 15 on iOS 18, Render

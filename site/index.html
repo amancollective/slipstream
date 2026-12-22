@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slipstream: live updates for Capacitor apps</title>
+  <meta name="description" content="Slipstream sends updates to your Capacitor app's web code straight to phones, without a store release: signed bundles, channels, gradual rollouts and automatic rollback. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#04222F">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Slipstream" width="170" height="42">
+    <nav><a href="app/#demo">Try the demo</a><a href="https://github.com/amancollective/slipstream#install-it">Install</a><a href="https://github.com/amancollective/slipstream">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Fix it today, not after app review.</h1>
+      <p>Most of a Capacitor app is web code, and a one-line fix shouldn't wait days for app review. Slipstream sends your web code to phones directly: deploy after your build, and phones load it on their next launch. Native code still goes through the stores.</p>
+      <p class="cta"><a class="btn primary" href="app/#demo">Try the demo</a><a class="btn" href="https://github.com/amancollective/slipstream#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Slipstream's dashboard for an app called Fernway: production on version 2.4.1 for 25 percent of phones with everyone else on 2.4.0, beta on 2.5.0-rc.2, and version 2.4.2 marked failed after phones rolled it back by themselves, next to the slipstream deploy command." width="1400" height="740">
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Add the plugin.</b> One Capacitor plugin, your server's address and your public key in capacitor.config.</li>
+        <li><b>Deploy after your build.</b> <code>slipstream deploy</code> zips and signs your web folder and uploads it, from your computer or CI.</li>
+        <li><b>Phones get it on next launch.</b> They download in the background, check the signature, and switch the next time the app opens.</li>
+      </ol>
+<pre>npm run build
+npx github:amancollective/slipstream deploy --channel production --rollout 25</pre>
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>Signed bundles</b>You sign with a key that never leaves your computer or CI. Phones refuse anything else, even from your own server.</li>
+        <li><b>Automatic rollback</b>A new version has to say it started. If it doesn't, the phone goes back to the last version that worked, and enough of those stop it for everyone.</li>
+        <li><b>Channels</b>Beta, staging and production, each on its own version.</li>
+        <li><b>Gradual rollouts</b>Send to 5% first, then widen. Everyone else stays on the last full release.</li>
+        <li><b>Native version checks</b>Mark a bundle as needing a newer app from the store, and older apps won't get it.</li>
+        <li><b>Stats per version</b>Active phones, how many applied it, and how many rolled back.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Slipstream is made by Aman Dudeja. To get it set up for your app, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Slipstream is open source: the server under the GNU AGPL, version 3, and the plugin under the MIT licence. The demo's app and phones are made up. Capacitor, the App Store and Google Play belong to their owners; Slipstream isn't connected with them.</footer>
+</body>
+</html>

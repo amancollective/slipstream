@@ -1,0 +1,20 @@
+{
+  "name": "slipstream-capacitor",
+  "version": "1.0.0",
+  "description": "Live updates for Capacitor apps: downloads signed web bundles from your Slipstream server and rolls back by itself if one doesn't start.",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "types": "src/index.d.ts",
+  "license": "MIT",
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/slipstream",
+  "repository": { "type": "git", "url": "https://github.com/amancollective/slipstream.git", "directory": "plugin" },
+  "files": ["src/", "ios/Sources/", "android/src/main/", "android/build.gradle", "SlipstreamCapacitor.podspec", "Package.swift"],
+  "keywords": ["capacitor", "capacitor-plugin", "live-update", "ota"],
+  "peerDependencies": { "@capacitor/core": ">=6.0.0", "@capacitor/filesystem": ">=6.0.0" },
+  "capacitor": {
+    "ios": { "src": "ios" },
+    "android": { "src": "android" }
+  }
+}
